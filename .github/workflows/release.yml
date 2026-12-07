@@ -1,0 +1,18 @@
+name: Release
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+jobs:
+  windows-exe:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -e ".[dev]"
+      - run: pytest -q
+      - run: pyinstaller --noconsole --onefile --name UltraCopy ultracopy/__main__.py
+      - uses: softprops/action-gh-release@v2
+        with: { files: dist/UltraCopy.exe }
