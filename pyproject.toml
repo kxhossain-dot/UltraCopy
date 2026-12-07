@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ultracopy"
+version = "1.0.0"
+description = "Fast, verified, pausable file copier with a modern UI"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = ["PySide6>=6.6"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.5", "pyinstaller>=6"]
+
+[project.scripts]
+ultracopy = "ultracopy.app:main"
+
+[tool.setuptools]
+packages = ["ultracopy"]
+
+[tool.ruff]
+line-length = 110
